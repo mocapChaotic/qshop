@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChaosEngines Capital | Smart Investing. Stronger Growth.</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Lora', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-navy': '#0A2342',
+                        'brand-green': '#2CA58D',
+                        'brand-silver': '#A9A9A9',
+                        'brand-light-gray': '#F0F2F5',
+                        'brand-charcoal': '#222222',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Animation for elements fading in on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Style for the active navigation link */
+        .nav-link.active {
+            color: #2CA58D; /* brand-green */
+            font-weight: 700;
+        }
+         /* Style for the active tab on Strategies section */
+        .tab-button.active {
+            background-color: #2CA58D;
+            color: white;
+            border-color: #2CA58D;
+        }
+        /* Custom focus styles for form inputs */
+        .form-input:focus {
+            border-color: #2CA58D;
+            box-shadow: 0 0 0 2px rgba(44, 165, 141, 0.3);
+            outline: none;
+        }
+    </style>
+
+</head>
+<body class="font-sans bg-white text-brand-charcoal">
+
+    <header class="bg-brand-navy text-white fixed w-full top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-serif font-bold">ENGINES<span class="text-brand-green">CAPITAL</span></a>
+            
+            <nav id="desktop-nav" class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link hover:text-brand-green transition-colors duration-300">About Us</a>
+                <a href="#strategies" class="nav-link hover:text-brand-green transition-colors duration-300">Strategies</a>
+                <a href="#performance" class="nav-link hover:text-brand-green transition-colors duration-300">Performance</a>
+                <a href="#contact" class="nav-link hover:text-brand-green transition-colors duration-300">Contact</a>
+                <a href="#contact" class="bg-brand-green text-white font-bold py-2 px-5 rounded-md hover:bg-opacity-90 transition-all duration-300">Invest Now</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-navy/95 backdrop-blur-sm">
+            <a href="#about" class="nav-link block py-3 px-6 text-sm hover:bg-brand-green">About Us</a>
+            <a href="#strategies" class="nav-link block py-3 px-6 text-sm hover:bg-brand-green">Strategies</a>
+            <a href="#performance" class="nav-link block py-3 px-6 text-sm hover:bg-brand-green">Performance</a>
+            <a href="#contact" class="nav-link block py-3 px-6 text-sm hover:bg-brand-green">Contact</a>
+            <a href="#contact" class="block py-3 px-6 text-sm font-bold bg-brand-green">Invest Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="h-screen bg-cover bg-center flex items-center bg-brand-navy" style="background-image: linear-gradient(rgba(10, 35, 66, 0.8), rgba(10, 35, 66, 0.8)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop');">
+            <div class="container mx-auto px-6 text-white text-center">
+                <h1 class="text-4xl md:text-6xl font-serif font-bold leading-tight mb-4 fade-in">Smart Investing. Stronger Growth.</h1>
+                <p class="text-lg md:text-xl text-brand-light-gray/80 max-w-3xl mx-auto mb-8 fade-in" style="transition-delay: 200ms;">
+                    Think of us as expert gardeners for your money. Our job is to plant your investments in the best places, protect them from bad weather, and help them grow strong and steady for the future.
+                    We are a Zimbabwean investment firm, based right here in Gweru, dedicated to helping our partners build lasting wealth.
+                </p>
+                <a href="#strategies" class="bg-brand-green text-white font-bold py-3 px-8 rounded-md hover:bg-opacity-90 transition-all duration-300 text-lg fade-in" style="transition-delay: 400ms;">
+                    Discover Our Approach
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 bg-brand-light-gray">
+             <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-navy fade-in">Why Partner With Us?</h2>
+                    <p class="text-brand-charcoal/70 mt-2 max-w-2xl mx-auto fade-in">A clear path to investment success, built on three core ideas.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center mb-20">
+                    <div class="p-8 bg-white rounded-lg shadow-md fade-in">
+                        <div class="flex items-center justify-center h-16 w-16 bg-brand-green/10 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.91 15.91L12 12l-3.91 3.91m0-7.82L12 12l3.91-3.91"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy mb-2">Our Unique Approach</h3>
+                        <p class="text-brand-charcoal/80">While others use old road maps, we create our own. We use special tools and smart ideas to find good investment opportunities that others often miss.</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-lg shadow-md fade-in" style="transition-delay: 200ms;">
+                        <div class="flex items-center justify-center h-16 w-16 bg-brand-green/10 rounded-full mx-auto mb-4">
+                           <svg class="w-8 h-8 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy mb-2">Protecting Your Investment</h3>
+                        <p class="text-brand-charcoal/80">We see protecting your money as our most important job. We have strict rules and 'safety checks' in place to guard your investment when the market gets bumpy.</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-lg shadow-md fade-in" style="transition-delay: 400ms;">
+                        <div class="flex items-center justify-center h-16 w-16 bg-brand-green/10 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy mb-2">Local Knowledge, Global View</h3>
+                        <p class="text-brand-charcoal/80">We understand our home, Zimbabwe, better than anyone. At the same time, we study markets across the globe to find the best ideas for our partners.</p>
+                    </div>
+                </div>
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-navy fade-in">Meet Our Leadership</h2>
+                    <p class="text-brand-charcoal/70 mt-2 max-w-2xl mx-auto fade-in">A team of seasoned professionals dedicated to navigating the markets with expertise.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-xl text-center fade-in">
+                        <img src="https://placehold.co/400x400/0A2342/FFFFFF" alt="Headshot of Chengetai Moyo" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white">
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy">Blessed Mbewe</h3>
+                        <p class="text-brand-green font-semibold">Chief Investment Officer, CFA</p>
+                        <p class="text-sm text-brand-charcoal/70 mt-3">With over 5 years of experience, Blessed leads our investment strategy and risk management.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-xl text-center fade-in" style="transition-delay: 200ms;">
+                        <img src="https://placehold.co/400x400/222222/FFFFFF" alt="Headshot of Thandiwe Ndlovu" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white">
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy">Kudzai Chembwa</h3>
+                        <p class="text-brand-green font-semibold">Managing Partner, PhD</p>
+                        <p class="text-sm text-brand-charcoal/70 mt-3">Kudzai oversees operations and strategic growth, bringing unique insight into regional economic trends.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-xl text-center fade-in" style="transition-delay: 400ms;">
+                        <img src="https://placehold.co/400x400/2CA58D/FFFFFF" alt="Headshot of Farai Masango" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white">
+                        <h3 class="text-xl font-serif font-semibold text-brand-navy">Marlvin Goremusandu</h3>
+                        <p class="text-brand-green font-semibold">Head of Compliance & Risk</p>
+                        <p class="text-sm text-brand-charcoal/70 mt-3">Marlvin ensures the fund operates with the highest degree of regulatory integrity and legal diligence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategies" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12 fade-in">
+                    <h2 class="text-3xl font-serif font-bold text-brand-navy mb-4">Our Investment Strategies</h2>
+                    <p class="text-brand-charcoal/80 leading-relaxed">
+                        We deploy a range of complementary strategies to adapt to market conditions and uncover opportunities across different asset classes.
+                    </p>
+                </div>
+                
+                <div class="max-w-5xl mx-auto fade-in">
+                    <div class="flex flex-wrap justify-center border-b border-gray-300 mb-8">
+                        <button class="tab-button active py-2 px-6 font-semibold border-b-2 transition-colors duration-300" data-tab-target="#equity">Equity Long/Short</button>
+                        <button class="tab-button py-2 px-6 font-semibold text-gray-500 border-b-2 border-transparent hover:text-brand-navy" data-tab-target="#macro">Global Macro</button>
+                        <button class="tab-button py-2 px-6 font-semibold text-gray-500 border-b-2 border-transparent hover:text-brand-navy" data-tab-target="#quant">Quantitative Analysis</button>
+                    </div>
+
+                    <div id="tab-content">
+                        <div id="equity" class="tab-panel bg-brand-light-gray p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-serif font-semibold text-brand-navy mb-4">Equity Long/Short</h3>
+                            <p class="text-brand-charcoal/80">This strategy seeks to generate returns by investing in undervalued companies (long positions) and betting against overvalued ones (short positions). Our approach is driven by deep research into a company's health and potential.</p>
+                        </div>
+                        <div id="macro" class="tab-panel hidden bg-brand-light-gray p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-serif font-semibold text-brand-navy mb-4">Global Macro</h3>
+                            <p class="text-brand-charcoal/80">Our Global Macro strategy focuses on profiting from broad economic trends, such as changes in interest rates, currency fluctuations, and geopolitical events. We analyze top-down factors to inform our positions across the globe.</p>
+                        </div>
+                        <div id="quant" class="tab-panel hidden bg-brand-light-gray p-8 rounded-lg shadow-lg">
+                           <h3 class="text-2xl font-serif font-semibold text-brand-navy mb-4">Quantitative Analysis</h3>
+                           <p class="text-brand-charcoal/80">This strategy uses our custom-built algorithms and statistical models to identify patterns in financial markets. It is a systematic, data-centric approach designed to minimize human bias and capture opportunities quickly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="performance" class="py-20 bg-brand-light-gray">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-brand-navy fade-in">Fund Performance</h2>
+                    <p class="text-brand-charcoal/70 mt-2 fade-in">A testament to our disciplined approach. Data as of Aug 1, 2025.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto mb-16">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in">
+                        <p class="text-sm text-gray-500">Annualized Return</p>
+                        <p class="text-4xl font-bold text-brand-green mt-2">14.8%</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in" style="transition-delay: 150ms;">
+                        <p class="text-sm text-gray-500">Sharpe Ratio</p>
+                        <p class="text-4xl font-bold text-brand-navy mt-2">1.62</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in" style="transition-delay: 300ms;">
+                        <p class="text-sm text-gray-500">Max Drawdown</p>
+                        <p class="text-4xl font-bold text-brand-navy mt-2">-8.5%</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in" style="transition-delay: 450ms;">
+                        <p class="text-sm text-gray-500">AUM</p>
+                        <p class="text-4xl font-bold text-brand-navy mt-2">$125K</p>
+                    </div>
+                </div>
+                <div class="max-w-5xl mx-auto bg-white p-4 sm:p-8 rounded-lg shadow-xl fade-in">
+                    <h3 class="text-xl font-serif text-center font-semibold text-brand-navy mb-4">Growth of $10,000 (Illustrative)</h3>
+                    <div class="h-96"><canvas id="performanceChart"></canvas></div>
+                </div>
+                 <div class="text-center mt-8 text-sm text-gray-500 fade-in">
+                    <p>Past performance is not indicative of future results. All data is for illustrative purposes only.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-navy fade-in">Let's Start a Conversation</h2>
+                    <p class="text-brand-charcoal/70 mt-2 fade-in">We welcome inquiries from prospective investors and partners.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div class="bg-brand-light-gray p-8 rounded-lg shadow-xl fade-in">
+                        <h3 class="text-2xl font-serif font-bold text-brand-navy mb-6">Send a Secure Message</h3>
+                        <form action="#" method="POST">
+                            <div class="mb-5"><input type="text" placeholder="Full Name" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-md"></div>
+                            <div class="mb-5"><input type="email" placeholder="Email Address" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-md"></div>
+                            <div class="mb-6"><textarea placeholder="Your Message" rows="5" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-md"></textarea></div>
+                            <div><button type="submit" class="w-full bg-brand-green text-white font-bold py-3 px-6 rounded-md hover:bg-opacity-90">Submit Inquiry</button></div>
+                        </form>
+                    </div>
+                    <div class="fade-in" style="transition-delay: 200ms;">
+                        <div class="space-y-4 text-brand-charcoal/90">
+                            <div><strong class="text-brand-navy">Address:</strong><br>6353 Mkoba 18,Gweru, Midlands, Zimbabwe</div>
+                            <div><strong class="text-brand-navy">Email:</strong><br><a href="mailto:invest@zimfund.co.zw" class="text-brand-green hover:underline">inquiries.org</a></div>
+                            <div><strong class="text-brand-navy">Phone:</strong><br><a href="tel:+263542220000" class="text-brand-green hover:underline">+263 784 401 114</a></div>
+                        </div>
+                        <div class="rounded-lg shadow-xl overflow-hidden mt-8">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3786.139194883018!2d29.81995131535695!3d-19.45017498697334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1945e39745195325%3A0x651b285366575458!2sGweru!5e0!3m2!1sen!2szw!4v1672852184935!5m2!1sen!2szw" width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-brand-navy text-white pt-12 pb-8">
+        <div class="container mx-auto px-6 text-center">
+             <div class="border-t border-gray-700 pt-8 text-sm text-brand-light-gray/60">
+                <p>&copy; 2025 ChaosEngines Capital Management. All Rights Reserved.</p>
+                <p class="mt-1"><a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Disclaimer</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Mobile menu toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // --- 2. Scroll-in animation ---
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            fadeInElements.forEach(el => scrollObserver.observe(el));
+
+            // --- 3. Active navigation link on scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px' }); // Activates when section is in the middle 30% of the screen
+            sections.forEach(section => navObserver.observe(section));
+
+
+            // --- 4. Strategies Tab functionality ---
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    button.classList.add('active');
+                    const targetPanel = document.querySelector(button.dataset.tabTarget);
+                    if (targetPanel) targetPanel.classList.remove('hidden');
+                });
+            });
+
+            // --- 5. Performance Chart.js ---
+            const ctx = document.getElementById('performanceChart');
+            if (ctx) {
+                Chart.defaults.font.family = 'Montserrat';
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2021', '2022', '2023', '2024', '2025 YTD'],
+                        datasets: [{
+                            label: 'ZIMFUND',
+                            data: [10000, 11200, 12500, 14500, 15800],
+                            borderColor: '#2CA58D',
+                            backgroundColor: 'rgba(44, 165, 141, 0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#2CA58D',
+                            pointRadius: 5,
+                            tension: 0.3,
+                            fill: true,
+                        }, {
+                            label: 'ZSE All-Share Index',
+                            data: [10000, 10800, 11500, 12200, 12900],
+                            borderColor: '#A9A9A9',
+                            borderWidth: 2,
+                            pointRadius: 5,
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            fill: false,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { ticks: { callback: (value) => '$' + value.toLocaleString() } } },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { size: 14 } } },
+                            tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y)}` } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
